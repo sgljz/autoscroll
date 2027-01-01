@@ -1,5 +1,5 @@
 //! 自检：不注入任何真实输入，只测量调度线程的精度、停止响应与运行环境。
-//! 对应原 C# 版 SelfTest，输出文案与判定阈值逐项一致。
+//! 输出文案与判定阈值固定，便于回归比对。
 
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -25,7 +25,7 @@ pub fn run() -> i32 {
     let mut sb = String::new();
     let mut failures = 0i32;
 
-    sb.push_str("自动滚轮-Rust 自检\n");
+    sb.push_str("自动滚轮 自检\n");
     sb.push_str(&format!("时间: {}\n", crashlog::now_string()));
     sb.push_str(&format!("进程位数: {} 位\n", usize::BITS));
     let input_size = std::mem::size_of::<INPUT>();
@@ -81,8 +81,8 @@ pub fn run() -> i32 {
     }
 
     let temp = std::env::temp_dir();
-    let w1 = std::fs::write(temp.join("AutoScroll-Rust-tone-start.wav"), start_wav).is_ok();
-    let w2 = std::fs::write(temp.join("AutoScroll-Rust-tone-stop.wav"), stop_wav).is_ok();
+    let w1 = std::fs::write(temp.join("AutoScroll-tone-start.wav"), start_wav).is_ok();
+    let w2 = std::fs::write(temp.join("AutoScroll-tone-stop.wav"), stop_wav).is_ok();
     if w1 && w2 {
         sb.push_str(&format!("提示音样本已写入: {}\n", temp.display()));
     }
@@ -142,7 +142,7 @@ pub fn run() -> i32 {
 
     let mut out_path = AppConfig::exe_dir().join("selftest.txt");
     if std::fs::write(&out_path, sb.as_bytes()).is_err() {
-        out_path = temp.join("AutoScroll-Rust-selftest.txt");
+        out_path = temp.join("AutoScroll-selftest.txt");
         let _ = std::fs::write(&out_path, sb.as_bytes());
     }
 

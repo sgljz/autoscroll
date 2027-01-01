@@ -1,5 +1,4 @@
 //! 主窗口：界面绘制、消息处理、热键录制、托盘、启停控制。
-//! 对应原 C# 版 MainForm。
 
 use std::ffi::c_void;
 use std::mem::size_of;
@@ -407,7 +406,7 @@ impl AppState {
             let x = (sw - w) / 2;
             let y = (sh - h) / 2;
 
-            let title = platform::wide("自动滚轮-Rust");
+            let title = platform::wide("自动滚轮");
             let hwnd = wm::CreateWindowExW(
                 0,
                 cls.as_ptr(),
@@ -611,7 +610,7 @@ impl AppState {
             nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
             nid.uCallbackMessage = WM_TRAY;
             nid.hIcon = self.hicon;
-            copy_wide_buf(&mut nid.szTip, "自动滚轮-Rust");
+            copy_wide_buf(&mut nid.szTip, "自动滚轮");
             if Shell_NotifyIconW(NIM_ADD, &nid) != 0 {
                 self.tray_added = true;
             }
@@ -756,7 +755,7 @@ impl AppState {
                 hotkey_text::text(self.cfg.start_mod, self.cfg.start_vk),
                 hotkey_text::text(self.cfg.stop_mod, self.cfg.stop_vk)
             );
-            self.tray_balloon("自动滚轮-Rust 还在后台", &text);
+            self.tray_balloon("自动滚轮 还在后台", &text);
         }
     }
 
@@ -861,7 +860,7 @@ impl AppState {
         }
         let state = if self.engine.running() { "运行中 · " } else { "" };
         let mut t = format!(
-            "自动滚轮-Rust {}{} 开始 / {} 停止",
+            "自动滚轮 {}{} 开始 / {} 停止",
             state,
             hotkey_text::text(self.cfg.start_mod, self.cfg.start_vk),
             hotkey_text::text(self.cfg.stop_mod, self.cfg.stop_vk)
@@ -938,7 +937,7 @@ impl AppState {
         self.register_both();
     }
 
-    /// 消息泵前置过滤：录制热键时截获键盘消息（对应 C# 的 IMessageFilter.PreFilterMessage）
+    /// 消息泵前置过滤：录制热键时截获键盘消息
     fn filter_message(&mut self, msg: &wm::MSG) -> bool {
         if !self.recording {
             return false;
@@ -1555,7 +1554,7 @@ impl AppState {
             paint::draw_text(
                 hdc,
                 &mut r,
-                "自动滚轮-Rust",
+                "自动滚轮",
                 self.f_title,
                 pal::colorref(pal::TEXT),
                 paint::DT_LEFT | single,

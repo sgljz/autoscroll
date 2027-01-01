@@ -1,5 +1,5 @@
 //! 状态图标：运行 = 彩色 + 绿点，停止 = 灰度 + 灰色方块。
-//! 桌面悬浮图标、任务栏、托盘共用同一套，保证三处状态一致（对应原 C# 版 StatusIcons）。
+//! 桌面悬浮图标、任务栏、托盘共用同一套，保证三处状态一致。
 
 use std::collections::HashMap;
 use std::ptr::null_mut;
@@ -49,7 +49,7 @@ pub fn get(running: bool, size: i32) -> HICON {
     icon
 }
 
-/// 释放全部缓存图标（对应 C# StatusIcons.Dispose）
+/// 释放全部缓存图标
 pub fn dispose() {
     let mut guard = cache().lock().unwrap();
     for (_, v) in guard.drain() {
@@ -158,7 +158,7 @@ fn build_icon(running: bool, size: i32) -> HICON {
                 fill_ellipse(g, x - 1, y - 1, d + 2, d + 2, WHITE);
                 fill_ellipse(g, x, y, d, d, GREEN);
             } else {
-                // 灰度 + 半透明：与原 C# 版 ColorMatrix 完全一致
+                // 灰度 + 半透明
                 let mut attr: *mut GpImageAttributes = null_mut();
                 if GdipCreateImageAttributes(&mut attr) == 0 && !attr.is_null() {
                     let mut m = ColorMatrix { m: [0.0f32; 25] };

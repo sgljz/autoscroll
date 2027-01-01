@@ -1,6 +1,5 @@
 //! 桌面悬浮图标：置顶小窗，显示运行状态，单击开始/停止，可拖动，右键菜单。
 //! 用 WS_EX_NOACTIVATE，点击时不抢走当前窗口的焦点，注入才能继续作用在原窗口。
-//! 对应原 C# 版 DesktopIconForm。
 
 use std::mem::size_of;
 use std::ptr::{null, null_mut};
@@ -172,7 +171,7 @@ impl WidgetState {
 
             let gp = paint::gp_from_hdc(mem);
 
-            // 对应 C#: Rectangle(inset, inset, Width - inset*2 - 1, Height - inset*2 - 1)
+            // 内缩矩形
             let inset = std::cmp::max(1, self.border / 2 + 1);
             let r = RECT {
                 left: inset,
@@ -363,9 +362,9 @@ impl Drop for WidgetState {
 
 fn widget_tooltip(running: bool) -> String {
     if running {
-        "自动滚轮-Rust：运行中\n单击停止 · 右键更多".to_string()
+        "自动滚轮：运行中\n单击停止 · 右键更多".to_string()
     } else {
-        "自动滚轮-Rust：已停止\n单击开始 · 右键更多".to_string()
+        "自动滚轮：已停止\n单击开始 · 右键更多".to_string()
     }
 }
 
@@ -567,7 +566,7 @@ pub fn set_position(x: i32, y: i32) {
     }
 }
 
-/// 当前窗口位置（GetWindowRect 的左上角，对应 C# 的 Left/Top）
+/// 当前窗口位置（GetWindowRect 的左上角）
 pub fn location() -> (i32, i32) {
     let ptr = state_ptr();
     if ptr.is_null() {

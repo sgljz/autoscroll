@@ -1,4 +1,4 @@
-//! 热键的展示文案（与原 C# 版 HotkeyText 一致）。
+//! 热键的展示文案。
 
 use crate::config::{MOD_ALT, MOD_CONTROL, MOD_SHIFT};
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="2.2.0.0" name="AutoScroll2.app" type="win32" />
+  <assemblyIdentity version="2.3.0.0" name="AutoScroll2.app" type="win32" />
 
   <!-- 始终以管理员身份启动：前台程序若是管理员权限，普通权限的程序既收不到它的
        全局热键，也无法向它注入滚轮。提权后这两个问题一起解决，窗口缩到托盘后

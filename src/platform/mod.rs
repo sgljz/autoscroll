@@ -178,7 +178,7 @@ pub fn dpi_awareness_desc() -> &'static str {
 
 // ---------------- 屏幕工作区 ----------------
 
-/// 主显示器工作区（对应 C# Screen.PrimaryScreen.WorkingArea）
+/// 主显示器工作区
 pub fn primary_work_area() -> RECT {
     let mut rc = RECT {
         left: 0,
@@ -197,7 +197,7 @@ pub fn primary_work_area() -> RECT {
     rc
 }
 
-/// 与给定矩形最相近的显示器工作区（对应 C# Screen.FromRectangle(rect).WorkingArea）
+/// 与给定矩形最相近的显示器工作区
 pub fn work_area_for_rect(rect: &RECT) -> RECT {
     unsafe {
         let hmon = MonitorFromRect(rect, MONITOR_DEFAULTTONEAREST);

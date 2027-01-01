@@ -1,5 +1,5 @@
 //! 主程序入口（GUI）：单实例 → 提权检测与引导 → 主窗口消息循环。
-//! 亦支持 `--selftest`：附加到父进程控制台后执行自检（对应原 C# 版 Program.Main）。
+//! 亦支持 --selftest：附加到父进程控制台后执行自检。
 
 #![windows_subsystem = "windows"]
 
@@ -26,16 +26,16 @@ fn main() {
         None => {
             platform::message_box(
                 null_mut(),
-                "自动滚轮-Rust 已经在运行了。\n\n请查看任务栏窗口，或屏幕右下角的托盘图标。",
-                "自动滚轮-Rust",
+                "自动滚轮 已经在运行了。\n\n请查看任务栏窗口，或屏幕右下角的托盘图标。",
+                "自动滚轮",
                 MB_OK | MB_ICONINFORMATION,
             );
             return;
         }
     };
 
-    // 正常情况下应以管理员身份启动（原 C# 版由清单 requireAdministrator 触发 UAC）；
-    // 未提权时弹窗说明影响并提供一键 runas 重启（与 C# 版兜底逻辑一致）
+    // 正常情况下应以管理员身份启动（清单 requireAdministrator 触发 UAC）；
+    // 未提权时弹窗说明影响并提供一键 runas 重启
     if !platform::is_elevated() {
         let r = platform::message_box(
             null_mut(),
@@ -43,7 +43,7 @@ fn main() {
              前台程序若以管理员权限运行，普通权限下既收不到它的全局热键，也无法向它注入滚轮。\n\n\
              是否立即以管理员身份重启？\n\
              （选「否」将以受限模式继续运行）",
-            "自动滚轮-Rust - 需要提权",
+            "自动滚轮 - 需要提权",
             MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON1,
         );
         if r == IDYES {
@@ -51,7 +51,7 @@ fn main() {
                 platform::message_box(
                     null_mut(),
                     "提权重启失败（可能取消了 UAC 确认），请手动右键以管理员身份运行。",
-                    "自动滚轮-Rust",
+                    "自动滚轮",
                     MB_OK | MB_ICONWARNING,
                 );
             }
@@ -83,10 +83,10 @@ fn report_fatal(message: &str) {
     platform::message_box(
         null_mut(),
         &format!(
-            "自动滚轮-Rust 遇到未处理的错误，已记录日志：\n{}\n\n程序将退出，请重新启动。",
+            "自动滚轮 遇到未处理的错误，已记录日志：\n{}\n\n程序将退出，请重新启动。",
             crashlog::file_path().display()
         ),
-        "自动滚轮-Rust",
+        "自动滚轮",
         MB_OK | MB_ICONERROR,
     );
 }

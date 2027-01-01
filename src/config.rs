@@ -1,11 +1,11 @@
 //! 配置持久化：与 exe 同目录的 AutoScroll.ini（删掉本文件即可恢复默认）。
 //!
-//! 键名、取值、解析规则、原子写入方式与原 C# 版 AppConfig 逐项一致，可直接复用已有配置文件。
+//! 键名、取值、解析规则、原子写入方式，可直接复用已有配置文件。
 
 use std::fs;
 use std::path::{Path, PathBuf};
 
-/// 触发内容（枚举值与 C# 版 TriggerAction / 界面下拉框索引一致）
+/// 触发内容（枚举值与界面下拉框索引一致）
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TriggerAction {
     WheelUp = 0,
@@ -42,7 +42,7 @@ pub struct AppConfig {
     pub sound: bool,
     /// 桌面悬浮图标是否显示
     pub widget_show: bool,
-    /// 悬浮图标位置；i32::MIN 表示尚未记录（对应 C# 的 int.MinValue）
+    /// 悬浮图标位置；i32::MIN 表示尚未记录
     pub widget_x: i32,
     pub widget_y: i32,
 }
@@ -155,7 +155,7 @@ impl AppConfig {
                     "middle" => c.action = TriggerAction::MiddleClick,
                     _ => {}
                 },
-                // 与 C# 版一致：只认 1/true/on/yes，其余一律视为关闭
+                // 只认 1/true/on/yes，其余一律视为关闭
                 "sound" => c.sound = parse_yes(val),
                 "widgetshow" => c.widget_show = parse_yes(val),
                 "widgetx" => {
@@ -245,7 +245,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn parses_existing_csharp_ini() {
+    fn parses_existing_legacy_ini() {
         let text = "# AutoScroll 配置（删掉本文件即可恢复默认）\r\n\
                     startMod=0\r\nstartVk=119\r\nstopMod=0\r\nstopVk=121\r\n\
                     interval=50\r\naction=down\r\nsound=1\r\nwidgetShow=1\r\n\

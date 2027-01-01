@@ -1,6 +1,6 @@
 //! 触发器（高精度注入线程）—— 核心模块。
 //!
-//! 对应原 C# 版 Injector：
+//! 设计要点：
 //!   - 独立线程，启动后立刻触发第一次，随后按间隔周期触发
 //!   - QueryPerformanceCounter 误差补偿；落后超过一整个周期时重新对齐、不补发
 //!   - 运行期间 timeBeginPeriod(1)，短间隔（<= 50ms）在周期末尾自旋 1.5ms 保精度
@@ -190,7 +190,7 @@ impl Injector {
 
         let mut stopped = true;
         if let Some(h) = handle {
-            // 最多等 2 秒（对应 C# 的 Thread.Join(2000)）
+            // 最多等 2 秒
             let begin = Instant::now();
             while !h.is_finished() {
                 if begin.elapsed() >= Duration::from_millis(2000) {
@@ -403,7 +403,7 @@ mod tests {
             assert_eq!(unpack(&mid[0]), (INPUT_MOUSE, 0, MOUSEEVENTF_MIDDLEDOWN));
             assert_eq!(unpack(&mid[1]), (INPUT_MOUSE, 0, MOUSEEVENTF_MIDDLEUP));
 
-            // 非法动作值回退为向下滚（与 C# Fire 的默认分支一致）
+            // 非法动作值回退为向下滚
             let fallback = build_inputs(99);
             assert_eq!(unpack(&fallback[0]), (INPUT_MOUSE, -120, MOUSEEVENTF_WHEEL));
         }

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 rem =====================================================================
-rem  AutoScroll-Rust build script
+rem  AutoScroll build script
 rem  Toolchain: system cargo/windres by default; set WB_DEPEND to a custom
 rem  toolchain root (containing rustup\, cargo\, tools\msys2-binutils\) to override
 rem  Outputs: main exe (icon + admin manifest) and console selftest exe
@@ -24,15 +24,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [*] Building AutoScroll-Rust ...
+echo [*] Building AutoScroll ...
 cargo build --release --bin AutoScroll --bin AutoScrollSelftest
 if errorlevel 1 (
     echo [ERROR] build failed
     exit /b 1
 )
 
-copy /Y "%CARGO_TARGET_DIR%\release\AutoScroll.exe" "%~dp0自动滚轮-Rust.exe" >nul
-copy /Y "%CARGO_TARGET_DIR%\release\AutoScrollSelftest.exe" "%~dp0自动滚轮-Rust-自检.exe" >nul
+copy /Y "%CARGO_TARGET_DIR%\release\AutoScroll.exe" "%~dp0自动滚轮.exe" >nul
+copy /Y "%CARGO_TARGET_DIR%\release\AutoScrollSelftest.exe" "%~dp0自动滚轮-自检.exe" >nul
 
-echo [OK] 自动滚轮-Rust.exe / 自动滚轮-Rust-自检.exe
+echo [OK] 自动滚轮.exe / 自动滚轮-自检.exe
 endlocal

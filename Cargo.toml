@@ -1,8 +1,8 @@
 [package]
 name = "autoscroll"
-version = "2.2.0"
+version = "2.3.0"
 edition = "2021"
-description = "自动滚轮-Rust：全局热键驱动的自动滚轮 / 中键触发工具（C# 版 Rust 重写）"
+description = "自动滚轮：全局热键驱动的自动滚轮 / 中键触发工具"
 build = "build.rs"
 
 [lib]

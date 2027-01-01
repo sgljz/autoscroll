@@ -1,5 +1,5 @@
 //! 构建脚本：用 windres 把 app.ico 与 AutoScroll.manifest 编进主程序资源。
-//! （仅主程序 AutoScroll.exe 嵌入；控制台自检版 AutoScrollSelftest.exe 不嵌入，与原 C# 版一致）
+//! （仅主程序 AutoScroll.exe 嵌入；控制台自检版 AutoScrollSelftest.exe 不嵌入）
 //! 若环境里找不到 windres，则跳过嵌入并给出告警——程序仍可运行，
 //! 运行时兜底逻辑（DPI 感知、提权引导、运行时视觉样式）会接管。
 //!
